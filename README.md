@@ -72,10 +72,10 @@ Conversely this representative has invariants $u,v$. The bijection over the alge
 
 On $y=0$, away from $O=[0:0:1]$, the parameter is $z^a/x^c$. The same two-coordinate Bézout argument applies when $xz\ne0$ since $\gcd(a,c)=1$. Parameter zero gives the single class $[1:0:0]$. Likewise $z^b/y^c$ parametrizes $x=0$ away from $O$.
 
-Each parameter ranges over $\mathbb{F}_q$. The boundary has $2q+1$ points and
+Each parameter ranges over $\mathbb{F}_q$. The boundary has $2q+1$ points. Adding the chart gives the total $N=|X|$.
 
 ```math
-N=|X|=q(q-1)+2q+1=q^2+q+1.
+N=q(q-1)+2q+1=q^2+q+1.
 ```
 
 ### 2.2. Two root bounds
