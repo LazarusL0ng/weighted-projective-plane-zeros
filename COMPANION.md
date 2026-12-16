@@ -2,59 +2,118 @@
 
 **Austin Archuleta** · Companion note for mathematical review · Version 1
 
+[Main manuscript](README.md) · [Proposed corrections](#3-proposed-corrections) · [Archived version](https://doi.org/10.5281/zenodo.25295438)
+
 This note concerns the injectivity assertion in [Nardi and San-José, §4.2, Example 4.8 and Table 1](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/blms.70417). It proposes five changes to the maximum zero counts under the nonzero-polynomial convention. The argument is independent of the proposed upper bound in the [main manuscript](README.md).
 
 ## 1. Two different maxima
 
-Let $q$ be a prime power, let $X=\mathbb P(2,3,5)(\mathbb F_q)$, and let $S_d$ denote the component of weighted degree $d$ in $\mathbb F_q[x,y,z]$ with weights $2,3,5$. Put $S_d=0$ for negative or unattainable degrees. Rational points are Frobenius-fixed geometric classes. Choose one rational representative of each point for evaluation. Changing these choices preserves the kernel and the number of zero entries.
+Let $q$ be a prime power, let $X=\mathbb{P}(2,3,5)(\mathbb{F}_q)$, and let $S_d$ denote the component of weighted degree $d$ in $\mathbb{F}_q[x,y,z]$ with weights $2,3,5$. Put $S_d=0$ for negative or unattainable degrees.
 
-Write $N=q^2+q+1$ and let $Z(F)$ count rational zeros. For $S_d\ne0$, define
+Rational points are Frobenius-fixed geometric classes. Choose one rational representative of each point and write $\mathrm{ev}_d$ for the resulting evaluation map. Changing these choices preserves the kernel and the number of zero entries.
 
-$$
-e_q(d)=\max_{0\ne F\in S_d} Z(F),\qquad e_q^+(d)=\max_{\substack{F\in S_d\\ \operatorname{ev}_d(F)\ne0}} Z(F).
-$$
+Write $N=q^2+q+1$ and let $Z(F)$ count rational zeros. For $S_d\ne 0$, consider two maxima.
+
+**Nonzero polynomial.** Allow any nonzero form, even one that vanishes at every rational point.
+
+```math
+e_q(d)=\max_{0\ne F\in S_d} Z(F).
+```
+
+**Nonzero evaluation vector.** Require the form to be nonzero at some rational point.
+
+```math
+e_q^+(d)=\max_{F\in S_d,\ \mathrm{ev}_d(F)\ne 0} Z(F).
+```
 
 The first convention is explicit in [Aubry et al., preprint §1.1, p. 3](https://arxiv.org/pdf/1706.03050#page=3). Equation (1) of Nardi and San-José leaves the exclusion of the zero polynomial implicit. Including that polynomial would make the maximum trivial.
 
-If $\delta_d$ is the minimum Hamming weight of a nonzero evaluation vector, then $e_q^+(d)=N-\delta_d$. Injectivity gives $e_q=e_q^+$. A nonzero kernel gives $e_q=N$, since a nonzero form then vanishes at all points.
+If $\delta_d$ is the minimum Hamming weight of a nonzero evaluation vector, then
+
+```math
+e_q^+(d)=N-\delta_d.
+```
+
+- **Injective evaluation.** The two maxima coincide.
+- **Nonzero kernel.** A nonzero form vanishes at every point, so $e_q(d)=N$.
 
 ## 2. The kernel in the range of Table 1
 
-Set
+Define the form
 
-$$
+```math
 B_q=xy\bigl(z^q-z(xy)^{q-1}\bigr).
-$$
+```
 
 **Proposition.** For $0\le d<6q-1$,
 
-$$
-\ker(\operatorname{ev}_d)=B_q S_{d-5(q+1)}.
-$$
+```math
+\ker(\mathrm{ev}_d)=B_q S_{d-5(q+1)}.
+```
 
-**Proof.** On $xy\ne0$, the parameters $u=y^2/x^3$ and $v=z/(xy)$ give a bijection with $\mathbb F_q^\times\times\mathbb F_q$. Scaling by $x/y$ gives the representative $[u^{-1}:u^{-1}:u^{-2}v]$. On $y=0$ and $x=0$, away from $[0:0:1]$, the parameters are $z^2/x^5$ and $z^3/y^5$ respectively. Each ranges over $\mathbb F_q$ by coprimality of the two surviving weights. This gives $q(q-1)+2q+1=N$ points.
+**Proof.** On $xy\ne 0$, the parameters
 
-Suppose $0\ne F\in\ker(\operatorname{ev}_d)$. If a restriction to a boundary line with weights $r,5$ ($r=2$ or $3$) were a nonzero polynomial, its vanishing at both coordinate points would force both variables to divide it. After removing them, the remaining binary form would vanish at all $q-1$ nonzero parameters. Exponent pairs differ by multiples of $(-5,r)$, so after removing a monomial the degree in the parameter is at most $\lfloor(d-r-5)/(5r)\rfloor$. Thus $d\ge r+5+5r(q-1)>6q-1$, a contradiction.
+```math
+u=\frac{y^2}{x^3},\qquad v=\frac{z}{xy}
+```
 
-It follows that $F=xyG$. For every $t\in\mathbb F_q$, the binary form $G(x,y,txy)$ vanishes at all $q-1$ nonzero values of $u$. Its weight is $d-5<6(q-1)$. Exponent pairs differ by multiples of $(-3,2)$, so a nonzero such form would have at most $\lfloor(d-5)/6\rfloor<q-1$ roots. Each specialization is therefore identically zero.
+give a bijection with $\mathbb{F}_q^{\times}\times\mathbb{F}_q$. Scaling by $x/y$ gives the representative
 
-The distinct prime factors $z-txy$ all divide $G$. Their product is $z^q-z(xy)^{q-1}$. Conversely $B_q$ vanishes on the boundary and on the chart by $v^q=v$. This proves the formula. $\square$
+```math
+[u^{-1}:u^{-1}:u^{-2}v].
+```
 
-The generator is already present in [Mesut Şahin, *Computing Vanishing Ideals for Toric Codes*, §5.2, Proposition 5.10, p. 12](https://arxiv.org/pdf/2207.01061v2#page=12). Here the symmetric semigroup generated by $2,3,5$ has the single gap $1$, and $5=2+3$. The four generator degrees are $6q-1$, $10q-3$, $15q-7$ and $5q+5$. The initial degree is therefore $\min(6q-1,5q+5)$. The proposition also follows by taking graded components of this known description.
+On $y=0$ and $x=0$, away from $[0:0:1]$, the parameters are $z^2/x^5$ and $z^3/y^5$ respectively. Each ranges over $\mathbb{F}_q$ by coprimality of the two surviving weights. This gives $q(q-1)+2q+1=N$ points.
+
+**Boundary.** Suppose $0\ne F\in\ker(\mathrm{ev}_d)$. If a restriction to a boundary line with weights $r,5$ ($r=2$ or $3$) were a nonzero polynomial, its vanishing at both coordinate points would force both variables to divide it. After removing them, the remaining binary form would vanish at all $q-1$ nonzero parameters.
+
+Exponent pairs differ by multiples of $(-5,r)$, so after removing a monomial the degree in the parameter is at most $\lfloor(d-r-5)/(5r)\rfloor$. This would force
+
+```math
+d\ge r+5+5r(q-1)>6q-1,
+```
+
+contrary to the degree hypothesis.
+
+It follows that $F=xyG$.
+
+**Chart.** For every $t\in\mathbb{F}_q$, the binary form $G(x,y,txy)$ vanishes at all $q-1$ nonzero values of $u$. Its weight is $d-5<6(q-1)$. Exponent pairs differ by multiples of $(-3,2)$, so a nonzero such form would have a root count bounded by
+
+```math
+\left\lfloor\frac{d-5}{6}\right\rfloor<q-1.
+```
+
+Each specialization is therefore identically zero.
+
+The distinct prime factors $z-txy$ all divide $G$. Their product is
+
+```math
+\prod_{t\in\mathbb{F}_q}(z-txy)=z^q-z(xy)^{q-1}.
+```
+
+Conversely, $B_q$ vanishes on the boundary and on the chart by $v^q=v$. This proves the formula. $\square$
+
+### Relation to the known generators
+
+The generator is already present in [Mesut Şahin, *Computing Vanishing Ideals for Toric Codes*, §5.2, Proposition 5.10, p. 12](https://arxiv.org/pdf/2207.01061v2#page=12). Here the symmetric semigroup generated by $2,3,5$ has the single gap $1$, and $5=2+3$.
+
+The four generator degrees are $6q-1$, $10q-3$, $15q-7$ and $5q+5$. The initial degree is therefore $\min(6q-1,5q+5)$. The proposition also follows by taking graded components of this known description.
 
 ## 3. Proposed corrections
 
-The published values below are from [Table 1(b)–(c), preprint v2, p. 15](https://arxiv.org/pdf/2507.22597v2#page=15). Each displayed witness spans the kernel in the indicated degree.
+The published values below are from [Table 1(b)–(c), preprint v2, p. 15](https://arxiv.org/pdf/2507.22597v2#page=15). Here $q$ is the field size and $d$ is the degree. Each witness spans the kernel and vanishes at all $q^2+q+1$ points. The last column gives the proposed value of $e_q(d)$.
 
-| Field size | Degree | Published value or interval | Nonzero form vanishing everywhere | Proposed maximum |
-|---:|---:|---:|:---|---:|
-| 7 | 40 | 51 | $B_7$ | **57** |
-| 11 | 60 | 123–128 | $B_{11}$ | **133** |
-| 11 | 62 | 124–128 | $xB_{11}$ | **133** |
-| 11 | 63 | 124–128 | $yB_{11}$ | **133** |
-| 11 | 64 | 124–128 | $x^2B_{11}$ | **133** |
+| $(q,d)$ | Table 1 | Witness | Proposed |
+|:---|---:|:---|---:|
+| (7, 40) | 51 | $B_7$ | **57** |
+| (11, 60) | 123–128 | $B_{11}$ | **133** |
+| (11, 62) | 124–128 | $xB_{11}$ | **133** |
+| (11, 63) | 124–128 | $yB_{11}$ | **133** |
+| (11, 64) | 124–128 | $x^2B_{11}$ | **133** |
 
-Indeed $S_0,S_2,S_3,S_4$ have respective bases $1,x,y,x^2$, while $S_1=0$. This explains why degree 61 over $\mathbb F_{11}$ remains injective. For $q=5$ the table stops at degree 28, below both possible initial degrees. These five cases exhaust the failures of injectivity in the stated table ranges.
+Indeed $S_0,S_2,S_3,S_4$ have respective bases $1,x,y,x^2$, while $S_1=0$. This explains why degree 61 over $\mathbb{F}_{11}$ remains injective.
+
+For $q=5$ the table stops at degree 28, below both possible initial degrees. These five cases exhaust the failures of injectivity in the stated table ranges.
 
 The point at issue is the passage from minimum distances to zeros of nonzero polynomials. The reported Magma calculations have not been reproduced here. The main theorem of the paper concerns a first weight of one and is unaffected by this observation.
 
