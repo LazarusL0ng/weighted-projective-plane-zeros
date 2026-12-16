@@ -80,7 +80,7 @@ It follows that $F=xyG$.
 **Chart.** For every $t\in\mathbb{F}_q$, the binary form $G(x,y,txy)$ vanishes at all $q-1$ nonzero values of $u$. Its weight is $d-5<6(q-1)$. Exponent pairs differ by multiples of $(-3,2)$, so a nonzero such form would have a root count bounded by
 
 ```math
-\left\lfloor\frac{d-5}{6}\right\rfloor<q-1.
+\left\lfloor\frac{d-5}{6}\right\rfloor \lt q-1.
 ```
 
 Each specialization is therefore identically zero.
@@ -101,15 +101,15 @@ The four generator degrees are $6q-1$, $10q-3$, $15q-7$ and $5q+5$. The initial 
 
 ## 3. Proposed corrections
 
-The published values below are from [Table 1(b)–(c), preprint v2, p. 15](https://arxiv.org/pdf/2507.22597v2#page=15). Here $q$ is the field size and $d$ is the degree. Each witness spans the kernel and vanishes at all $q^2+q+1$ points. The last column gives the proposed value of $e_q(d)$.
+The published values below are from [Table 1(b)–(c), preprint v2, p. 15](https://arxiv.org/pdf/2507.22597v2#page=15). Here $q$ is the field size and $d$ is the degree. Each witness spans the kernel and vanishes at all $q^2+q+1$ points. The arrow runs from the published count or interval to the proposed maximum $e_q(d)$.
 
-| $(q,d)$ | Table 1 | Witness | Proposed |
-|:---|---:|:---|---:|
-| (7, 40) | 51 | $B_7$ | **57** |
-| (11, 60) | 123–128 | $B_{11}$ | **133** |
-| (11, 62) | 124–128 | $xB_{11}$ | **133** |
-| (11, 63) | 124–128 | $yB_{11}$ | **133** |
-| (11, 64) | 124–128 | $x^2B_{11}$ | **133** |
+| $(q,d)$ | Table 1 → proposed | Form |
+|:---|:---|:---|
+| $(7,40)$ | 51 → **57** | $B_7$ |
+| $(11,60)$ | 123–128 → **133** | $B_{11}$ |
+| $(11,62)$ | 124–128 → **133** | $xB_{11}$ |
+| $(11,63)$ | 124–128 → **133** | $yB_{11}$ |
+| $(11,64)$ | 124–128 → **133** | $x^2B_{11}$ |
 
 Indeed $S_0,S_2,S_3,S_4$ have respective bases $1,x,y,x^2$, while $S_1=0$. This explains why degree 61 over $\mathbb{F}_{11}$ remains injective.
 
